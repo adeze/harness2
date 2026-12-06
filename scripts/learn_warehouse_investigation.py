@@ -11,7 +11,7 @@ from harness2.core import tree
 from harness2.core.library import Library
 from harness2.substrate.codex import CODEX_SURFACE
 
-CASE_ID = "openaussie-2026-11-06-policy-v2"
+CASE_ID = "openaussie-2026-11-06-policy-v3"
 DOMAIN = "warehouse-investigations"
 ASSET = Path(__file__).resolve().parents[1] / "assets/experiences/warehouse-investigation"
 EVIDENCE_FILES = (
@@ -30,7 +30,7 @@ def import_experience(output: Path, evidence_dir: Path) -> Path:
         raise FileExistsError(f"experience already exists: {library.entry_dir(CASE_ID)}")
     provenance = {
         "source_case": "openaussie-2026-11-06",
-        "strategy_version": 2,
+        "strategy_version": 3,
         "source_directory": str(evidence_dir.resolve()),
         "review_state": "machine_proposed_external_experience",
         "model_evaluation": "not_run",

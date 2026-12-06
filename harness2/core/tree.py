@@ -65,6 +65,7 @@ def _res(surface_name: str, skill_dir: str, plugin_dir: str | None) -> dict[str,
     sd = re.escape(skill_dir)
     out = {
         "skill": re.compile(rf"{sd}/({_NAME})/SKILL\.md"),
+        "skill_reference": re.compile(rf"{sd}/{_NAME}/references/[a-z0-9][a-z0-9_-]*\.md"),
         "skill_script": re.compile(rf"{sd}/{_NAME}/scripts/[A-Za-z0-9_.\-]+"),
         "subagent": re.compile(rf"sub_agents/({_NAME})/AGENT\.md"),
         "script": re.compile(r"scripts/[a-z0-9_][a-z0-9_]*\.py"),
@@ -102,6 +103,7 @@ def is_allowed(surface: SurfaceSpec, rel: str) -> bool:
     r = _rx(surface)
     if (
         r["skill"].fullmatch(rel)
+        or (surface.name == "codex" and r["skill_reference"].fullmatch(rel))
         or r["skill_script"].fullmatch(rel)
         or r["subagent"].fullmatch(rel)
         or r["script"].fullmatch(rel)

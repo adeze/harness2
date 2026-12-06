@@ -203,6 +203,7 @@ The harness is a tree of components. Each has a different runtime cost and a dif
 | `AGENTS.md` | role, procedure, rules, durable facts | ALWAYS ON -- the ONLY always-on file, injected whole into EVERY turn; every token competes with the agent's own output budget |
 | `.agents/skills/<name>/SKILL.md` | a reusable workflow | name+description advertised; the BODY is read ON DEMAND |
 | `.agents/skills/<name>/scripts/*` | a helper carried with its skill | run via bash |
+| `.agents/skills/<name>/references/<topic>.md` | focused guidance linked from SKILL.md | read on demand |
 | `sub_agents/<name>/AGENT.md` | a delegated agent role | spawned in its OWN context, returns text |
 | `scripts/<name>.py` | a deterministic helper | run on demand via bash |
 | `.codex/hooks.json` | lifecycle hooks | fire INSIDE the tool loop, on every matching tool call |
@@ -475,6 +476,7 @@ your work is used, however good it is.
 | `AGENTS.md` | c1/c3/c4/c6 persona, rules, durable facts, tool prose | ALWAYS ON -- the ONLY always-on file, injected whole into EVERY turn |
 | `.agents/skills/<name>/SKILL.md` | c6 reusable workflow | name+description advertised; the BODY is read ON DEMAND |
 | `.agents/skills/<name>/scripts/*` | helper carried with its skill | run via Bash |
+| `.agents/skills/<name>/references/<topic>.md` | focused guidance linked from SKILL.md | read on demand |
 | `sub_agents/<name>/AGENT.md` | c5 delegated agent role | spawned in its OWN context, returns text |
 | `scripts/<name>.py` | c7 deterministic helper | run ON DEMAND via Bash as `python scripts/<name>.py` |
 | `.codex/hooks.json` | c8 lifecycle hooks | fire INSIDE the tool loop, on every matching tool call |

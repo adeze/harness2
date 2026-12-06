@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -45,6 +46,14 @@ class WarehouseExperienceTests(unittest.TestCase):
         self.assertTrue(
             (copied / "harness/.agents/skills/warehouse-investigation/scripts/development_contrasts.json").exists()
         )
+        skill = copied / "harness/.agents/skills/warehouse-investigation"
+        links = re.findall(r"\]\((references/[^)]+)\)", (skill / "SKILL.md").read_text())
+        sources = lesson.ASSET / "harness/.agents/skills/warehouse-investigation"
+        expected = {str(p.relative_to(sources)) for p in (sources / "references").glob("*.md")}
+        self.assertTrue(expected)
+        self.assertEqual(set(links), expected)
+        for link in expected:
+            self.assertEqual((skill / link).read_bytes(), (sources / link).read_bytes())
         text = "\n".join(p.read_text() for p in copied.rglob("*") if p.is_file())
         self.assertNotIn("must not travel", text)
         self.assertIn("not an adopted model-backed candidate", (entry / "EXPERIENCE.md").read_text())
@@ -52,7 +61,14 @@ class WarehouseExperienceTests(unittest.TestCase):
             (entry / "harness/.agents/skills/warehouse-investigation/scripts/source_provenance.json").read_text()
         )
         self.assertEqual(set(provenance["source_hashes"]), set(lesson.EVIDENCE_FILES))
-        self.assertEqual(provenance["strategy_version"], 2)
+        self.assertEqual(provenance["strategy_version"], 3)
+
+    def test_codex_skill_references_only_admit_flat_markdown_paths(self):
+        base = ".agents/skills/warehouse-investigation/references/"
+        self.assertTrue(tree.is_allowed(CODEX_SURFACE, base + "related-posts.md"))
+        for path in ("../outside.md", "sub/topic.md", "agent.py", ".secret.md"):
+            with self.subTest(path=path):
+                self.assertFalse(tree.is_allowed(CODEX_SURFACE, base + path))
 
     def test_existing_or_incomplete_evidence_never_overwrites(self):
         output = self.root / "library"
