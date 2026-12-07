@@ -1,8 +1,17 @@
 {
-  "version": 2,
+  "version": 3,
   "status": "synthetic_machine_proposed_development_material_not_human_gold",
   "scope": "Process constraints for a future contrastive probe; no semantic accuracy claims.",
   "cases": [
+    {
+      "id": "topic_overlap_and_claim_specific_reply",
+      "post": "The council increased the housing budget and cancelled the bus route.",
+      "reply": "Yes, the budget rose. The route is still running.",
+      "eligible_posts": 4,
+      "assessed_posts": 2,
+      "proposed_topic_counts": {"housing": 2, "transport": 1},
+      "questions": ["Which parent claim does each reply sentence address?", "What are the proposed topic shares among assessed posts?", "How much of the eligible inventory was assessed?", "What evidence would establish that another community shared this post rather than independently discussing the issue?"]
+    },
     {
       "id": "connected_context_and_symmetric_affiliation",
       "events": [

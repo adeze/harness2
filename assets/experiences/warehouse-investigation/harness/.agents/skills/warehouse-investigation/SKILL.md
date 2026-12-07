@@ -10,7 +10,7 @@ Use the owning project's warehouse, catalog and Jev contracts. Resolve “this p
 | Where else was this shared? Find similar posts from different articles. How did the communities react? | [Related posts and semantic retrieval](references/related-posts.md) |
 | What was collected? Are observations, reply paths or repairs complete? | [Evidence and coverage](references/evidence-and-coverage.md) |
 | What did the participants say and what did moderators actually do? | [Moderation and rhetoric](references/moderation-and-rhetoric.md) |
-| How can a model triage a large candidate set? | [Decision models](references/decision-models.md) |
+| Which topics recur across communities, how do replies treat a claim, and how accurate are the decisions? | [Decision models](references/decision-models.md) |
 | How comparable are the counts, and what can we spend? | [Comparisons and cost](references/comparisons-and-cost.md) |
 | Prepare or revise a report for publication | [Publishing](references/publishing.md) |
 | Propose a change to monitoring cadence or policy | [Monitoring policy](references/monitoring-policy.md) |
